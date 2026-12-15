@@ -681,15 +681,35 @@ func drawLMapFullScreenBackdrop(
     canvas.fillRect(rect: fullRect, color: pal.bgPrimary)
 
     let liveNav = ctx.s.navigation ?? NavigationHUDState()
-    let mapHeading = ctx.signals.isNavActive ? liveNav.mapHeadingDeg : ctx.fx.headingSmooth
+    let hasLiveTile = liveNav.hasMapBackdrop
+    let mapHeading = (hasLiveTile || ctx.signals.isNavActive) ? liveNav.mapHeadingDeg : ctx.fx.headingSmooth
 
-    drawProceduralStreetMap(
-        canvas: canvas,
-        ctx: ctx,
-        layout: layout,
-        headingDeg: mapHeading,
-        isDaylight: !pal.isDark
-    )
+    if hasLiveTile {
+        // 真实高德地图背景（含街道名/地标），由 core 加载，随航向旋转
+        let tilePx = dMax(256.0, liveNav.mapBackdropTilePx)
+        let drawSize = tilePx * dMax(0.35, liveNav.mapBackdropScale) * layout.mapVpScale
+        let anchorX = 0.5 + (liveNav.mapBackdropOffsetX / tilePx)
+        let anchorY = 0.5 + (liveNav.mapBackdropOffsetY / tilePx)
+        canvas.drawImage(
+            name: "__nav_map_backdrop",
+            cx: layout.riderX,
+            cy: layout.riderY,
+            width: drawSize,
+            height: drawSize,
+            anchorX: anchorX,
+            anchorY: anchorY,
+            rotationDeg: -mapHeading,
+            alpha: 1.0
+        )
+    } else {
+        drawProceduralStreetMap(
+            canvas: canvas,
+            ctx: ctx,
+            layout: layout,
+            headingDeg: mapHeading,
+            isDaylight: !pal.isDark
+        )
+    }
 
     if stage.navMixEase > 0.01 {
         let routeNav = ctx.signals.isNavActive ? liveNav : ctx.effectiveNav
