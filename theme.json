@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "id": "lmap",
+  "version": "1.0.0",
+  "minAppVersion": "1.7.1",
+  "name": "L地图",
+  "shortTag": "L地图",
+  "subtitle": "程序性街道 · 昼夜亮白/纯黑 · 全屏导航",
+  "description": "L地图全屏动态主题（参考 @Fancy LDark 方案迭代）：程序性矢量街道铺满整块屏幕、随航向旋转随里程滚动，东八区 7:00–18:30 自动切昼夜——白天亮白冷色底、夜间纯黑底，街道双层描边+填充高反差保证清晰度，文字全部高反差+光晕。左上主车速位常驻大号时速，左中左下方无框排布路口转向指引、整瓦功率/纵向 G 值、原厂胎压与电量里程，中央与右侧视野完整留给街道与高亮骑行路线。",
+  "author": "FZN1ZD",
+  "authorUrl": "",
+  "license": "GPL-3.0-only",
+  "appearance": "dark",
+  "brands": ["all"],
+  "screens": ["all"],
+  "tags": ["navigation", "minimal", "map", "auto"],
+  "entryFile": "LMapTheme.swift",
+  "entry": "drawLMapTheme",
+  "assets": [],
+  "capabilities": {
+    "reactive": true,
+    "navigation": true,
+    "mapBackdrop": false,
+    "continuousDynamic": false,
+    "fullScreenMap": true,
+    "requiresNinebotBLE": false,
+    "usesGear": false,
+    "nitroOpaqueTakeover": false,
+    "customWallpaper": false
+  },
+  "mirrors": []
+}
