@@ -451,14 +451,6 @@ func drawLMapRouteOverlay(
         if bedStarted {
             canvas.strokePath(
                 path: roadBed,
-                color: rgba(18.0, 24.0, 34.0, 0.92 * alpha),
-                lineWidth: dMax(14.0, 20.0 * vp),
-                cap: DashLineCap.round,
-                join: DashLineJoin.round,
-                dash: nil
-            )
-            canvas.strokePath(
-                path: roadBed,
                 color: rgba(74.0, 86.0, 108.0, 0.96 * alpha),
                 lineWidth: dMax(11.0, 16.0 * vp),
                 cap: DashLineCap.round,
