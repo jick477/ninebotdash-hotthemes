@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "id": "bladel2",
+  "version": "1.0.0",
+  "minAppVersion": "1.7.1",
+  "name": "竞速-L",
+  "shortTag": "折线功率条",
+  "subtitle": "折线功率条 · 超大斜体车速 · 橙黑运动风",
+  "description": "橙黑锋锐折线运动风格：超大斜体主车速搭配折线形功率/纵向 G 推进带与动能回收槽，右侧无框直显实时功率、峰值功率与骑行统计，支持导航视口动态让位。",
+  "author": "@Fancy",
+  "authorUrl": "https://github.com/zyfzsi",
+  "license": "GPL-3.0-only",
+  "appearance": "dark",
+  "brands": ["all"],
+  "screens": ["all"],
+  "tags": ["racing"],
+  "entryFile": "BladeSportLTheme.swift",
+  "entry": "drawBladeSportLTheme",
+  "assets": [],
+  "capabilities": {
+    "reactive": true,
+    "navigation": true,
+    "mapBackdrop": true,
+    "continuousDynamic": false,
+    "fullScreenMap": false,
+    "requiresNinebotBLE": false,
+    "usesGear": false,
+    "nitroOpaqueTakeover": false,
+    "customWallpaper": true
+  },
+  "mirrors": []
+}

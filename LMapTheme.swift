@@ -8,7 +8,7 @@ import Foundation
 // name: L地图
 // shortTag: 昼夜亮白/纯黑全屏地图
 // subtitle: 程序性街道 · 左上常驻车速 · 全屏路线导航
-// description: L地图全屏动态主题：以程序性矢量街道铺满整块屏幕基底（日常巡航与骑行导航全程实时跟随航向），东八区 7:00–18:30 自动切昼夜——白天亮白冷色底、夜间纯黑底，街道双层描边+填充高反差保证清晰度，文字全部高反差+光晕。左上主车速位常驻大号时速，左中左下方无框排布路口转向指引、整瓦功率/纵向 G 值、原厂胎压与电量里程，中央与右侧视野完整留给街道与高亮骑行路线。
+// description: L地图全屏动态主题：以程序性矢量街道铺满整块屏幕基底（日常巡航与骑行导航全程实时跟随航向），日出日落天文算法自动切昼夜（随经纬度/季节变化，与地图瓦片昼夜一致）——白天亮白冷色底、夜间纯黑底，街道双层描边+填充高反差保证清晰度，文字全部高反差+光晕。左上主车速位常驻大号时速，左中左下方无框排布路口转向指引、整瓦功率/纵向 G 值、原厂胎压与电量里程，中央与右侧视野完整留给街道与高亮骑行路线。
 // author: FZN1ZD
 // appearance: auto
 // brands: all
@@ -1363,9 +1363,8 @@ func drawLMapTheme(
         powerFX: powerFX,
         s: s
     )
-    // 东八区固定时区昼夜判断：7:00–18:30 白天，其余夜间（无 GPS 的近似，不随季节/经纬度变化）
-    let localSec = dRem(ctx.now + 28800.0, 86400.0)
-    let isDaylight = localSec >= 25200.0 && localSec < 66600.0
+    // 昼夜跟随 core 天文算法（NOAA 日出日落，随经纬度/季节变化）；无 GPS 定位时 dayMode 恒 0（夜，与地图瓦片暗色一致）
+    let isDaylight = ctx.fx.dayMode >= 0.5
     let pal = makeLMapPalette(isDaylight: isDaylight)
     let stage = resolveResponsiveStage(ctx: ctx, policy: UpperLayoutPolicy.expandHeroWhenNoNav)
     let layout = resolveLMapLayout(ctx: ctx, stage: stage)
