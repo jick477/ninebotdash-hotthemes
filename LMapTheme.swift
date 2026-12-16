@@ -974,7 +974,7 @@ func drawLMapGuidanceAndLoad(
 
         // 剩余里程 / 预计到达时间：单行、字号放大一倍（13→26），里程用导航强调色、时间用主文字色
         let etaY = bandTop + bandH * 0.86
-        let etaPt = dMin(mSp(m, 26.0), bandH * 0.34)
+        let etaPt = dMin(mSp(m, 23.0), bandH * 0.34)
         if nav.status == NavigationStatus.navigating || nav.status == NavigationStatus.rerouting {
             let remStr = "余 \(navFormatRemainingDist(nav.remainingDistanceMeters))"
             let timeStr = "· \(navFormatRemainingTime(nav.remainingDurationSeconds))"
@@ -994,8 +994,8 @@ func drawLMapGuidanceAndLoad(
                 x: hud.minX + etaPt * 4.85,
                 y: etaY,
                 size: etaPt,
-                weight: DashFontWeight.bold,
-                color: withAlpha(pal.textPrimary, navA),
+                weight: DashFontWeight.heavy,
+                color: withAlpha(pal.accentRegen, navA),
                 align: DashTextAlign.left,
                 monoDigits: true,
                 glowColor: withAlpha(textHalo, navA)
