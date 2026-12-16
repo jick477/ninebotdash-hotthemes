@@ -4,7 +4,7 @@ NinebotDash 热加载主题包（HotTheme packages）合集仓库。App 内「�
 
 ## 主题列表
 
-### L地图（id: `lmap`，v1.0.2）
+### L地图（id: `lmap`，v1.0.5）
 
 全屏地图动态主题（参考 @Fancy LDark 方案迭代）：
 
@@ -40,7 +40,7 @@ https://github.com/jick477/ninebotdash-hotthemes
 **方式二 · ndtheme 直链**
 
 ```
-https://raw.githubusercontent.com/jick477/ninebotdash-hotthemes/main/lmap-v1.0.2.ndtheme
+https://raw.githubusercontent.com/jick477/ninebotdash-hotthemes/main/lmap-v1.0.5.ndtheme
 ```
 
 ### 竞速-L
@@ -53,5 +53,5 @@ https://raw.githubusercontent.com/jick477/ninebotdash-hotthemes/main/bladel2/bla
 
 ## 文件说明
 
-- `theme.json` / `LMapTheme.swift` / `lmap-v1.0.2.ndtheme` — L地图（根目录）
+- `theme.json` / `LMapTheme.swift` / `lmap-v1.0.5.ndtheme` — L地图（根目录）
 - `bladel2/` — 竞速-L（子目录：theme.json + BladeSportLTheme.swift + bladel2-v1.0.0.ndtheme）

@@ -973,7 +973,8 @@ func drawLMapGuidanceAndLoad(
         )
 
         let etaY = bandTop + bandH * 0.86
-        let etaPt = dMin(mSp(m, 13.0), bandH * 0.18)
+        // 剩余里程/预计时间字号放大（13 → 20）：左蒙版上原字太小看不清
+        let etaPt = dMin(mSp(m, 20.0), bandH * 0.28)
         if nav.status == NavigationStatus.navigating || nav.status == NavigationStatus.rerouting {
             let remStr = "余 \(navFormatRemainingDist(nav.remainingDistanceMeters)) · \(navFormatRemainingTime(nav.remainingDurationSeconds))"
             canvas.drawText(
