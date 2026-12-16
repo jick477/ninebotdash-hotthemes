@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "lmap",
-  "version": "1.0.6",
+  "version": "1.0.7",
   "minAppVersion": "1.7.1",
   "name": "L地图",
   "shortTag": "L地图",

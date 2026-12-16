@@ -972,17 +972,16 @@ func drawLMapGuidanceAndLoad(
             glowColor: withAlpha(textHalo, navA)
         )
 
-        // 剩余里程 / 预计到达时间：两行、字号整体放大一倍（20→40），里程用导航强调色、时间用主文字色
-        let etaY1 = bandTop + bandH * 0.70
-        let etaY2 = bandTop + bandH * 0.94
-        let etaPt = dMin(mSp(m, 40.0), bandH * 0.52)
+        // 剩余里程 / 预计到达时间：单行、字号放大一倍（13→26），里程用导航强调色、时间用主文字色
+        let etaY = bandTop + bandH * 0.86
+        let etaPt = dMin(mSp(m, 26.0), bandH * 0.34)
         if nav.status == NavigationStatus.navigating || nav.status == NavigationStatus.rerouting {
             let remStr = "余 \(navFormatRemainingDist(nav.remainingDistanceMeters))"
-            let timeStr = navFormatRemainingTime(nav.remainingDurationSeconds)
+            let timeStr = "· \(navFormatRemainingTime(nav.remainingDurationSeconds))"
             canvas.drawText(
                 text: remStr,
                 x: hud.minX,
-                y: etaY1,
+                y: etaY,
                 size: etaPt,
                 weight: DashFontWeight.heavy,
                 color: withAlpha(badgeCol, navA),
@@ -992,8 +991,8 @@ func drawLMapGuidanceAndLoad(
             )
             canvas.drawText(
                 text: timeStr,
-                x: hud.minX,
-                y: etaY2,
+                x: hud.minX + etaPt * 4.85,
+                y: etaY,
                 size: etaPt,
                 weight: DashFontWeight.bold,
                 color: withAlpha(pal.textPrimary, navA),
