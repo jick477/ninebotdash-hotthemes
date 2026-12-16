@@ -972,18 +972,31 @@ func drawLMapGuidanceAndLoad(
             glowColor: withAlpha(textHalo, navA)
         )
 
-        let etaY = bandTop + bandH * 0.86
-        // 剩余里程/预计时间字号放大（13 → 20）：左蒙版上原字太小看不清
-        let etaPt = dMin(mSp(m, 20.0), bandH * 0.28)
+        // 剩余里程 / 预计到达时间：两行、字号整体放大一倍（20→40），里程用导航强调色、时间用主文字色
+        let etaY1 = bandTop + bandH * 0.70
+        let etaY2 = bandTop + bandH * 0.94
+        let etaPt = dMin(mSp(m, 40.0), bandH * 0.52)
         if nav.status == NavigationStatus.navigating || nav.status == NavigationStatus.rerouting {
-            let remStr = "余 \(navFormatRemainingDist(nav.remainingDistanceMeters)) · \(navFormatRemainingTime(nav.remainingDurationSeconds))"
+            let remStr = "余 \(navFormatRemainingDist(nav.remainingDistanceMeters))"
+            let timeStr = navFormatRemainingTime(nav.remainingDurationSeconds)
             canvas.drawText(
                 text: remStr,
                 x: hud.minX,
-                y: etaY,
+                y: etaY1,
+                size: etaPt,
+                weight: DashFontWeight.heavy,
+                color: withAlpha(badgeCol, navA),
+                align: DashTextAlign.left,
+                monoDigits: true,
+                glowColor: withAlpha(textHalo, navA)
+            )
+            canvas.drawText(
+                text: timeStr,
+                x: hud.minX,
+                y: etaY2,
                 size: etaPt,
                 weight: DashFontWeight.bold,
-                color: withAlpha(badgeCol, navA),
+                color: withAlpha(pal.textPrimary, navA),
                 align: DashTextAlign.left,
                 monoDigits: true,
                 glowColor: withAlpha(textHalo, navA)
